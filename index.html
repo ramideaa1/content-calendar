@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة المحتوى</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: #2a2a3d;
+    --accent1: #7c6af7;
+    --accent2: #f76a8a;
+    --accent3: #6af7c8;
+    --accent4: #f7c86a;
+    --text: #e8e8f0;
+    --muted: #6b6b8a;
+    --ig: #e1306c;
+    --tt: #010101;
+    --tt2: #69C9D0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(124,106,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -30%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(247,106,138,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app { position: relative; z-index: 1; display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 240px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    padding: 28px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 100;
+  }
+
+  .logo {
+    padding: 0 24px 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .logo-text {
+    font-size: 22px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+  }
+
+  .logo-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .nav-section { padding: 0 16px; margin-bottom: 8px; }
+  .nav-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; padding: 0 8px; margin-bottom: 6px; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    margin-bottom: 2px;
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { background: rgba(124,106,247,0.15); color: var(--accent1); }
+  .nav-item .icon { font-size: 18px; width: 24px; text-align: center; }
+
+  .accounts-section { padding: 16px; margin-top: auto; border-top: 1px solid var(--border); }
+  .accounts-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+
+  .account-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .account-pill:hover { background: var(--surface2); }
+
+  .account-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .account-name { font-size: 13px; color: var(--text); }
+  .account-platform { font-size: 11px; color: var(--muted); margin-right: auto; }
+
+  /* MAIN */
+  .main { margin-right: 240px; flex: 1; padding: 32px; }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  .header-right h1 { font-size: 28px; font-weight: 800; }
+  .header-right p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  .header-left { display: flex; gap: 10px; align-items: center; }
+
+  .btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: white;
+  }
+
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover { background: var(--surface2); }
+
+  /* STATS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--accent1); }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    border-radius: 0 16px 0 60px;
+    opacity: 0.15;
+  }
+
+  .stat-card:nth-child(1)::before { background: var(--accent1); }
+  .stat-card:nth-child(2)::before { background: var(--accent2); }
+  .stat-card:nth-child(3)::before { background: var(--accent3); }
+  .stat-card:nth-child(4)::before { background: var(--accent4); }
+
+  .stat-icon { font-size: 24px; margin-bottom: 12px; }
+  .stat-value { font-size: 32px; font-weight: 900; line-height: 1; }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .stat-change { font-size: 12px; margin-top: 8px; color: var(--accent3); }
+
+  /* TWO COL LAYOUT */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+
+  /* CALENDAR */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .card-title { font-size: 16px; font-weight: 700; }
+  .card-action { font-size: 13px; color: var(--accent1); cursor: pointer; }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+
+  .day-col { display: flex; flex-direction: column; gap: 6px; }
+
+  .day-header {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 6px 0;
+    font-weight: 600;
+  }
+
+  .day-num {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 6px 0;
+  }
+
+  .day-num.today {
+    background: var(--accent1);
+    border-radius: 8px;
+    color: white;
+  }
+
+  .post-chip {
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .post-chip:hover { opacity: 0.8; }
+  .chip-ig { background: rgba(225,48,108,0.2); color: #f28ab0; border: 1px solid rgba(225,48,108,0.3); }
+  .chip-tt { background: rgba(105,201,208,0.2); color: var(--tt2); border: 1px solid rgba(105,201,208,0.3); }
+  .chip-done { opacity: 0.5; text-decoration: line-through; }
+  .add-chip {
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    padding: 4px;
+    text-align: center;
+    font-size: 16px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .add-chip:hover { border-color: var(--accent1); color: var(--accent1); }
+
+  /* TASKS */
+  .task-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--surface2);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .task-item:hover { border-color: var(--border); }
+
+  .task-check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 11px;
+  }
+
+  .task-item.done .task-check { background: var(--accent3); border-color: var(--accent3); }
+
+  .task-text { flex: 1; font-size: 13px; }
+  .task-item.done .task-text { color: var(--muted); text-decoration: line-through; }
+
+  .task-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .badge-ig { background: rgba(225,48,108,0.15); color: #f28ab0; }
+  .badge-tt { background: rgba(105,201,208,0.15); color: var(--tt2); }
+  .badge-both { background: rgba(124,106,247,0.15); color: var(--accent1); }
+
+  /* CONTENT IDEAS */
+  .ideas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .idea-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .idea-card:hover { border-color: var(--accent1); transform: translateY(-2px); }
+
+  .idea-platform {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .idea-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .idea-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  .idea-card .tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 8px;
+    background: rgba(124,106,247,0.15);
+    color: var(--accent1);
+  }
+
+  /* WEEKLY PLAN */
+  .plan-table { width: 100%; border-collapse: collapse; }
+  .plan-table th {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .plan-table td {
+    padding: 12px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(42,42,61,0.5);
+    vertical-align: middle;
+  }
+
+  .plan-table tr:last-child td { border-bottom: none; }
+  .plan-table tr:hover td { background: rgba(124,106,247,0.04); }
+
+  .time-badge {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 6px;
+  }
+
+  .dot-green { background: var(--accent3); }
+  .dot-yellow { background: var(--accent4); }
+  .dot-red { background: var(--accent2); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    width: 460px;
+    max-width: 90vw;
+    transform: translateY(20px);
+    transition: transform 0.3s;
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal h2 { font-size: 20px; font-weight: 800; margin-bottom: 20px; }
+
+  .form-group { margin-bottom: 16px; }
+  .form-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; display: block; }
+
+  .form-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--accent1); }
+
+  .platform-selector { display: flex; gap: 10px; }
+
+  .plat-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .plat-btn.selected-ig { border-color: var(--ig); background: rgba(225,48,108,0.15); color: #f28ab0; }
+  .plat-btn.selected-tt { border-color: var(--tt2); background: rgba(105,201,208,0.15); color: var(--tt2); }
+
+  .modal-footer { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end; }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat-card { animation: fadeIn 0.4s ease both; }
+  .stat-card:nth-child(1) { animation-delay: 0.05s; }
+  .stat-card:nth-child(2) { animation-delay: 0.1s; }
+  .stat-card:nth-child(3) { animation-delay: 0.15s; }
+  .stat-card:nth-child(4) { animation-delay: 0.2s; }
+  .card { animation: fadeIn 0.5s ease both; animation-delay: 0.25s; }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    transition: width 0.8s ease;
+  }
+
+  /* TIPS */
+  .tip-card {
+    background: linear-gradient(135deg, rgba(124,106,247,0.1), rgba(247,106,138,0.1));
+    border: 1px solid rgba(124,106,247,0.2);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .tip-icon { font-size: 22px; flex-shrink: 0; }
+  .tip-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .tip-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  select.form-input option { background: var(--surface2); }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-text">المحتوى<br>Dashboard</div>
+      <div class="logo-sub">إدارة حساباتك بذكاء</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">القائمة</div>
+      <div class="nav-item active" onclick="showTab('calendar')"><span class="icon">📅</span> التقويم</div>
+      <div class="nav-item" onclick="showTab('tasks')"><span class="icon">✅</span> المهام</div>
+      <div class="nav-item" onclick="showTab('ideas')"><span class="icon">💡</span> أفكار المحتوى</div>
+      <div class="nav-item" onclick="showTab('plan')"><span class="icon">🗓️</span> الخطة الأسبوعية</div>
+      <div class="nav-item" onclick="showTab('tips')"><span class="icon">🚀</span> نصائح توفير الوقت</div>
+    </div>
+
+    <div class="accounts-section">
+      <div class="accounts-label">حساباتك (4)</div>
+      <div class="account-pill">
+        <div class="account-dot" style="background:#e1306c"></div>
+        <span class="account-name">@acc1_ig</span>
+        <span class="account-platform">IG</span>
+      </div>
+      <div class="account-pill">
+        <div class="account-dot" style="background:#69C9D0"></div>
+        <span class="account-name">@acc1_tt</span>
+        <span class="account-platform">TT</span>
+      </div>
+      <div class="account-pill">
+        <div class="account-dot" style="background:#e1306c"></div>
+        <span class="account-name">@acc2_ig</span>
+        <span class="account-platform">IG</span>
+      </div>
+      <div class="account-pill">
+        <div class="account-dot" style="background:#69C9D0"></div>
+        <span class="account-name">@acc2_tt</span>
+        <span class="account-platform">TT</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-right">
+        <h1>مرحباً 👋 هيا ننظّم أسبوعك</h1>
+        <p>الأسبوع الحالي — مارس 2026</p>
+      </div>
+      <div class="header-left">
+        <button class="btn btn-ghost" onclick="openModal()">+ منشور جديد</button>
+        <button class="btn btn-primary">📤 نشر الآن</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📹</div>
+        <div class="stat-value">12</div>
+        <div class="stat-label">منشور هذا الأسبوع</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+        <div class="stat-change">↑ 9/12 مكتمل</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏰</div>
+        <div class="stat-value">3</div>
+        <div class="stat-label">منشور في الانتظار</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:25%;background:linear-gradient(90deg,#f7c86a,#f76a8a)"></div></div>
+        <div class="stat-change">⚠️ يحتاج إنهاء قبل الغد</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value">28</div>
+        <div class="stat-label">منشور هذا الشهر</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:93%;background:linear-gradient(90deg,#6af7c8,#6af7e8)"></div></div>
+        <div class="stat-change">✅ الهدف: 30 منشور</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-value">4</div>
+        <div class="stat-label">حسابات نشطة</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:100%;background:linear-gradient(90deg,#f7c86a,#f7a86a)"></div></div>
+        <div class="stat-change">🟢 كلها متصلة</div>
+      </div>
+    </div>
+
+    <!-- CALENDAR TAB -->
+    <div id="tab-calendar">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📅 تقويم الأسبوع</span>
+          <span class="card-action">الشهر كله ←</span>
+        </div>
+        <div class="week-grid">
+          <div class="day-col">
+            <div class="day-header">الأحد</div>
+            <div class="day-num">9</div>
+            <div class="post-chip chip-ig chip-done">🎬 IG - ريلز</div>
+            <div class="post-chip chip-tt chip-done">🎵 TT - ترند</div>
+          </div>
+          <div class="day-col">
+            <div class="day-header">الاثنين</div>
+            <div class="day-num today">10</div>
+            <div class="post-chip chip-ig">📸 IG - ستوري</div>
+            <div class="post-chip chip-tt">🎬 TT - فيديو</div>
+            <div class="add-chip" onclick="openModal()">+</div>
+          </div>
+          <div class="day-col">
+            <div class="day-header">الثلاثاء</div>
+            <div class="day-num">11</div>
+            <div class="post-chip chip-ig">🎬 IG - ريلز</div>
+            <div class="add-chip" onclick="openModal()">+</div>
+          </div>
+          <div class="day-col">
+            <div class="day-header">الأربعاء</div>
+            <div class="day-num">12</div>
+            <div class="post-chip chip-tt">🎵 TT - duet</div>
+            <div class="post-chip chip-ig">📸 IG - كاروسيل</div>
+          </div>
+          <div class="day-col">
+            <div class="day-header">الخميس</div>
+            <div class="day-num">13</div>
+            <div class="post-chip chip-ig">🎬 IG - ريلز</div>
+            <div class="post-chip chip-tt">🎬 TT - فيديو</div>
+          </div>
+          <div class="day-col">
+            <div class="day-header">الجمعة</div>
+            <div class="day-num">14</div>
+            <div class="post-chip chip-ig">📸 IG - ستوري</div>
+            <div class="add-chip" onclick="openModal()">+</div>
+          </div>
+          <div class="day-col">
+            <div class="day-header">السبت</div>
+            <div class="day-num">15</div>
+            <div class="add-chip" onclick="openModal()">+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKS TAB -->
+    <div id="tab-tasks" style="display:none">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">✅ مهام اليوم</span>
+          <span class="card-action">عرض الكل</span>
+        </div>
+        <div class="task-list" id="taskList">
+          <div class="task-item done" onclick="toggleTask(this)">
+            <div class="task-check">✓</div>
+            <div class="task-text">تصوير ريلز الحساب الأول</div>
+            <span class="task-badge badge-ig">انستقرام</span>
+          </div>
+          <div class="task-item done" onclick="toggleTask(this)">
+            <div class="task-check">✓</div>
+            <div class="task-text">كتابة الكابشن والهاشتاقات</div>
+            <span class="task-badge badge-both">الكل</span>
+          </div>
+          <div class="task-item" onclick="toggleTask(this)">
+            <div class="task-check"></div>
+            <div class="task-text">مونتاج فيديو تيك توك #2</div>
+            <span class="task-badge badge-tt">تيك توك</span>
+          </div>
+          <div class="task-item" onclick="toggleTask(this)">
+            <div class="task-check"></div>
+            <div class="task-text">جدولة 3 منشورات الأسبوع القادم</div>
+            <span class="task-badge badge-both">الكل</span>
+          </div>
+          <div class="task-item" onclick="toggleTask(this)">
+            <div class="task-check"></div>
+            <div class="task-text">الرد على التعليقات (الحسابين)</div>
+            <span class="task-badge badge-both">الكل</span>
+          </div>
+          <div class="task-item" onclick="toggleTask(this)">
+            <div class="task-check"></div>
+            <div class="task-text">تصوير محتوى الثلاثاء والأربعاء دفعة واحدة</div>
+            <span class="task-badge badge-ig">انستقرام</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDEAS TAB -->
+    <div id="tab-ideas" style="display:none">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">💡 بنك الأفكار</span>
+          <button class="btn btn-primary" style="padding:7px 14px;font-size:13px" onclick="openModal()">+ فكرة جديدة</button>
+        </div>
+        <div class="ideas-grid">
+          <div class="idea-card">
+            <div class="idea-platform" style="color:#e1306c">📸 انستقرام</div>
+            <div class="idea-title">يوم في حياتي كصانع محتوى</div>
+            <div class="idea-desc">Behind the scenes لكيفية إنتاج المحتوى وتنظيم الوقت</div>
+            <span class="tag">🔥 ترند</span>
+          </div>
+          <div class="idea-card">
+            <div class="idea-platform" style="color:#69C9D0">🎵 تيك توك</div>
+            <div class="idea-title">قبل وبعد المونتاج</div>
+            <div class="idea-desc">مقارنة الفيديو الخام بعد المونتاج الاحترافي</div>
+            <span class="tag">✨ إبداعي</span>
+          </div>
+          <div class="idea-card">
+            <div class="idea-platform" style="color:#e1306c">📸 انستقرام</div>
+            <div class="idea-title">5 أخطاء يرتكبها صناع المحتوى</div>
+            <div class="idea-desc">كاروسيل تعليمي بالأخطاء الشائعة وكيف تتجنبها</div>
+            <span class="tag">📚 تعليمي</span>
+          </div>
+          <div class="idea-card">
+            <div class="idea-platform" style="color:#69C9D0">🎵 تيك توك</div>
+            <div class="idea-title">POV: أنت صانع محتوى</div>
+            <div class="idea-desc">فيديو ساخر وخفيف عن يومياتنا كصناع محتوى</div>
+            <span class="tag">😂 كوميدي</span>
+          </div>
+          <div class="idea-card">
+            <div class="idea-platform" style="color:#7c6af7">✨ الكل</div>
+            <div class="idea-title">روتين الصباح للإنتاجية</div>
+            <div class="idea-desc">نفس الفكرة تُنتج على انستقرام وتيك توك بأسلوب مختلف</div>
+            <span class="tag">💜 متعدد</span>
+          </div>
+          <div class="idea-card" style="border-style:dashed;display:flex;align-items:center;justify-content:center;min-height:100px;cursor:pointer" onclick="openModal()">
+            <div style="text-align:center;color:var(--muted)">
+              <div style="font-size:28px">+</div>
+              <div style="font-size:13px;margin-top:4px">أضف فكرة جديدة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAN TAB -->
+    <div id="tab-plan" style="display:none">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🗓️ الخطة الأسبوعية المثلى</span>
+          <span class="card-action" style="font-size:12px;color:var(--accent3)">✅ مُحسَّنة لتوفير وقتك</span>
+        </div>
+        <table class="plan-table">
+          <tr>
+            <th>اليوم</th>
+            <th>المهمة الرئيسية</th>
+            <th>المنصة</th>
+            <th>الوقت</th>
+            <th>الحالة</th>
+          </tr>
+          <tr>
+            <td><b>الأحد</b></td>
+            <td>🎥 يوم التصوير الكبير — صوّر كل المحتوى للأسبوع دفعة</td>
+            <td><span class="task-badge badge-both">الكل</span></td>
+            <td><span class="time-badge">3-4 ساعات</span></td>
+            <td><span class="status-dot dot-green"></span>أساسي</td>
+          </tr>
+          <tr>
+            <td><b>الاثنين</b></td>
+            <td>✂️ مونتاج وتعديل + كتابة الكابشن لكل المحتوى</td>
+            <td><span class="task-badge badge-both">الكل</span></td>
+            <td><span class="time-badge">2-3 ساعات</span></td>
+            <td><span class="status-dot dot-green"></span>أساسي</td>
+          </tr>
+          <tr>
+            <td><b>الثلاثاء</b></td>
+            <td>📤 جدولة كل المنشورات للأسبوع عبر Buffer</td>
+            <td><span class="task-badge badge-both">الكل</span></td>
+            <td><span class="time-badge">30 دقيقة</span></td>
+            <td><span class="status-dot dot-green"></span>أساسي</td>
+          </tr>
+          <tr>
+            <td><b>الأربعاء</b></td>
+            <td>💬 تفاعل مع الجمهور والرد على التعليقات</td>
+            <td><span class="task-badge badge-both">الكل</span></td>
+            <td><span class="time-badge">45 دقيقة</span></td>
+            <td><span class="status-dot dot-yellow"></span>مهم</td>
+          </tr>
+          <tr>
+            <td><b>الخميس</b></td>
+            <td>📊 مراجعة الأداء والإحصائيات — ماذا نجح؟</td>
+            <td><span class="task-badge badge-both">الكل</span></td>
+            <td><span class="time-badge">30 دقيقة</span></td>
+            <td><span class="status-dot dot-yellow"></span>مهم</td>
+          </tr>
+          <tr>
+            <td><b>الجمعة</b></td>
+            <td>💡 توليد أفكار الأسبوع القادم + بحث الترندات</td>
+            <td><span class="task-badge badge-both">الكل</span></td>
+            <td><span class="time-badge">1 ساعة</span></td>
+            <td><span class="status-dot dot-yellow"></span>مهم</td>
+          </tr>
+          <tr>
+            <td><b>السبت</b></td>
+            <td>🌴 يوم راحة — لا محتوى، لا ضغط</td>
+            <td>—</td>
+            <td><span class="time-badge">صفر</span></td>
+            <td><span class="status-dot dot-red"></span>إلزامي 😄</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- TIPS TAB -->
+    <div id="tab-tips" style="display:none">
+      <div class="tip-card">
+        <div class="tip-icon">⚡</div>
+        <div>
+          <div class="tip-title">قاعدة "دفعة واحدة" — وفّر 60% من وقتك</div>
+          <div class="tip-text">بدلاً من التصوير كل يوم، خصص يوماً واحداً في الأسبوع وأنتج كل المحتوى للأسبوع كله. نفس الإضاءة، نفس الملابس إن أمكن، وجهاز واحد محاط بكل اللوازم.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">♻️</div>
+        <div>
+          <div class="tip-title">إعادة توظيف المحتوى بين المنصتين</div>
+          <div class="tip-text">كل فيديو تصوّره لتيك توك يصبح ريلز انستقرام بتغيير بسيط في النص والموسيقى. هذا يعني أن 1 فيديو = 2 منشور بجهد 20% إضافي فقط.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🤖</div>
+        <div>
+          <div class="tip-title">استخدم Buffer أو Later للجدولة</div>
+          <div class="tip-text">بعد يوم الإنتاج، جدوّل كل المنشورات للأسبوع كله. بعدها لن تفتح هاتفك "مضطراً" للنشر — سيتم كل شيء تلقائياً بالتوقيت المثالي.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📝</div>
+        <div>
+          <div class="tip-title">قوالب جاهزة للكابشن والهاشتاقات</div>
+          <div class="tip-text">اصنع قالب كابشن لكل نوع محتوى (تعليمي، ترفيهي، تحفيزي) وقائمة هاشتاقات ثابتة لكل حساب. ستوفر 15-20 دقيقة لكل منشور.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎯</div>
+        <div>
+          <div class="tip-title">3 أعمدة محتوى لكل حساب — لا تتجاوزها</div>
+          <div class="tip-text">حدد 3 أنواع محتوى فقط لكل حساب وكرر عليها. الفوضى تأتي من "ماذا أنشر اليوم؟" — الأعمدة تقضي على هذا السؤال نهائياً.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔔</div>
+        <div>
+          <div class="tip-title">أوقات مخصصة للتفاعل — لا تفتح التطبيق عشوائياً</div>
+          <div class="tip-text">حدد وقتاً ثابتاً في اليوم (مثلاً 8 صباحاً و8 مساءً) للرد على التعليقات والتفاعل. التفتيش العشوائي يسرق ساعات من وقتك دون أن تشعر.</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h2>✨ إضافة منشور جديد</h2>
+
+    <div class="form-group">
+      <label class="form-label">عنوان المحتوى</label>
+      <input type="text" class="form-input" placeholder="مثال: ريلز عن روتين الصباح...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">المنصة</label>
+      <div class="platform-selector">
+        <button class="plat-btn" id="igBtn" onclick="selectPlatform('ig')">📸 انستقرام</button>
+        <button class="plat-btn" id="ttBtn" onclick="selectPlatform('tt')">🎵 تيك توك</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">الحساب</label>
+      <select class="form-input">
+        <option>@acc1_ig — انستقرام</option>
+        <option>@acc1_tt — تيك توك</option>
+        <option>@acc2_ig — انستقرام</option>
+        <option>@acc2_tt — تيك توك</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">تاريخ النشر</label>
+      <input type="date" class="form-input" value="2026-03-10">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">الحالة</label>
+      <select class="form-input">
+        <option>💡 فكرة</option>
+        <option>🎬 قيد التصوير</option>
+        <option>✂️ قيد المونتاج</option>
+        <option>✅ جاهز للنشر</option>
+        <option>📤 منشور</option>
+      </select>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+      <button class="btn btn-primary" onclick="closeModal()">💾 حفظ المنشور</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showTab(tab) {
+    ['calendar','tasks','ideas','plan','tips'].forEach(t => {
+      document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
+    });
+    document.querySelectorAll('.nav-item').forEach((el, i) => {
+      el.classList.remove('active');
+    });
+    event.target.closest('.nav-item').classList.add('active');
+  }
+
+  function toggleTask(el) {
+    el.classList.toggle('done');
+  }
+
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function selectPlatform(p) {
+    document.getElementById('igBtn').className = 'plat-btn' + (p === 'ig' ? ' selected-ig' : '');
+    document.getElementById('ttBtn').className = 'plat-btn' + (p === 'tt' ? ' selected-tt' : '');
+  }
+
+  // Animate progress bars on load
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.querySelectorAll('.progress-fill').forEach(el => {
+        const w = el.style.width;
+        el.style.width = '0';
+        setTimeout(() => el.style.width = w, 100);
+      });
+    }, 300);
+  });
+</script>
+</body>
+</html>
